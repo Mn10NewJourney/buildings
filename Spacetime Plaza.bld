@@ -1,6 +1,6 @@
 #Spacetime Plaza - Master File (For entire complex)
 #Including the Western Mall (with Kone elevators)
-#Eastern Mall separated into its own engine since November 7, 2026.
+#Eastern Mall was separated into its own engine since November 7, 2026.
 
 #Copyright (c) 2026-Present - Mn10
 #Started on: 30 April 2026 (Idea originated around April-May 2017.)
@@ -15,9 +15,9 @@ and this simulator is NOT totally a replacement for real-life buildings."
 #Simulation notes:
 	#General:
 	#1. Restrooms in Lavender Moon Hotel will come as my time permits.
-	#2. Please use your imagination for any missing "support columns" around this place.
-	#3. Any unmarked areas on level B1 (that are not driving lanes) is intended to be used for "motorcycle parking."
-	#4. Please kindly use your imagination for any missing signs or road markings in the parking garages of this complex.
+	#2. Please kindly use your imagination for any missing "support columns" around this place.
+	#3. Please kindly use your imagination for any missing signs or road markings in the parking garages of this complex.
+	#4. Any unmarked areas on level B1 (that are not driving lanes) is intended to be used for "motorcycle parking."
 
 	#Elevators and escalators:
 	#1. As the escalators can be created only in the floor mesh, they will disappear upon walking to another engine (such as between April DS and the Eastern Mall).
@@ -521,8 +521,13 @@ and this simulator is NOT totally a replacement for real-life buildings."
 <Floors 6 to 7>
 	if[%floor% = 6] ID = 7
 	if[%floor% = 7] ID = 7A
-	Name = Shopping Level %floorid%
-	Type = Shopping
+
+	if[%floor% = 6] Name = Shopping Level %floorid%
+	if[%floor% = 7] Name = Parking Level %floorid%
+
+	if[%floor% = 6] Type = Shopping
+	if[%floor% = 7] Type = Parking
+
 	Height = 10
 	InterfloorHeight = 2
 <EndFloors>
@@ -530,8 +535,13 @@ and this simulator is NOT totally a replacement for real-life buildings."
 <Floors 8 to 9>
 	if[%floor% = 8] ID = 8
 	if[%floor% = 9] ID = 8A
-	Name = Shopping Level %floorid%
-	Type = Shopping
+
+	if[%floor% = 8] Name = Shopping Level %floorid%
+	if[%floor% = 9] Name = Parking Level %floorid%
+
+	if[%floor% = 8] Type = Shopping
+	if[%floor% = 9] Type = Parking
+
 	Height = 10
 	InterfloorHeight = 2
 <EndFloors>
@@ -606,16 +616,11 @@ DrawWalls = false, true, false, false, false, false
 	LSFloorCreator(Mall_PGAccess2, Road, -416 - 3, 140 - 40, -416 + 24 + 3, 140, %FO%, false, false)
 	LSFloorCreator(LuminaPG_WestAcc1, Road, -416 - 3, 275, -416 + 24 + 3, 335, %FO%, false, false)
 	LSFloorCreator(LuminaPG_WestAcc2, Road, -%1% - 20 - 15, 275, -%1% - 20, 335, %FO%, false, false)
-	#LSFloorCreator(SouthwestU-turn, Road, -416 - 3, -480, -416 + 24 + 3, -480 + 20, %FO%, false, false)
 
 	#Miriam Tower entrance walkway
 	LSFloorCreator(Miriam_WestEnt1, Sidewalk, -%1% - 20, -260 - 10, -%1%, -260 + 10, %FO%, false, false)
 	LSFloorCreator(Miriam_WestEnt2, Sidewalk, -%1% - 20, -260 - 120, -%1%, -260 - 100, %FO%, false, false)
 	LSFloorCreator(Miriam_WestEnt3, Sidewalk, -%1% - 20, -%2% - 80, -%1%, -%2% - 80 + 20, %FO%, false, false)
-
-	#LMH entrance walkway
-	#LSFloorCreator(LMH_WestEnt1, Sidewalk, -%1% - 20, 370 - 100, -%1%, 370 - 80, %FO%, false, false)
-	#LSFloorCreator(LMH_WestEnt2, Sidewalk, -%1% - 20, 370 - 20, -%1%, 370, %FO%, false, false)
 
 	#Lavender Moon Hotel parking access
 	LSFloorCreator(LMH_NorthPGAccessPath, Sidewalk, -120 + 190, %2%, -120 + 210, %2% + 20, %FO%, false, true)
@@ -724,8 +729,7 @@ DrawWalls = false, true, false, false, false, false
 
 	########################################
 
-	#Railings around "eastern outdoor square/plaza area"
-    #This needs to be separated into several parts to place stairs.
+	#Railings around "eastern outdoor square/plaza area" (Separated into several parts to place stairs)
 	Set SL = 0 #Street level
 	Set PL = 4 #Plaza level
 
