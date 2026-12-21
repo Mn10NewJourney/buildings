@@ -1132,30 +1132,118 @@ DrawWalls = false, true, false, false, false, false
 
 ########################################
 
-#PARKING SIGNS
-#Load new textures
-#<Textures>
-#	#Sign background
-#	Load data/black.jpg, OverheadSign_Black, 1, 1, false
-#
-#	#Signs
-#	#Load data/Melvin/SpacetimePlaza/Parking_West1/B1_SWEntrance.png, B1_SWEntrance, 1, 1, false
-#	#Load data/Melvin/SpacetimePlaza/Parking_West1/B2_SWEntrance.png, B2_SWEntrance, 1, 1, false
-#	#Load data/Melvin/SpacetimePlaza/Parking_West1/B3_SWEntrance.png, B3_SWEntrance, 1, 1, false
-#	#Load data/Melvin/SpacetimePlaza/Parking_West1/B1_WestJunction1.png, B1_WestJunction1, 1, 1, false
-#	#Load data/Melvin/SpacetimePlaza/Parking_West1/B2_WestJunction1.png, B2_WestJunction1, 1, 1, false
-#	#Load data/Melvin/SpacetimePlaza/Parking_West1/B3_WestJunction1.png, B3_WestJunction1, 1, 1, false
-#	#Load data/Melvin/SpacetimePlaza/Parking_East1/NoEntry.png, NoEntry, 1, 1, false
-#<EndTextures>
+#Utility rooms on B2-B3 (Added on December 21, 2026)
+<Floors -3 to -2>
+	#East edge utility rooms
+		#Perimeter walls
+		WallOrientation = left
+		DrawWalls = true, true, false, false, false, false
+		AddWall EastEdgeUR_Front, ParkingWall, 0.5, 75, -69.5, 100, -69.5, %height% + 1, %height% + 1, %interfloorheight%, %interfloorheight%, 0, 0, true
+		AddWall EastEdgeUR_Left, ParkingWall, 0.5, 75, -69.5, 75, 25.5, %height% + 1, %height% + 1, %interfloorheight%, %interfloorheight%, 0, 0, true
+		WallOrientation = right
+		AddWall EastEdgeUR_Back, ParkingWall, 0.5, 75, 25.5, 100, 25.5, %height% + 1, %height% + 1, %interfloorheight%, %interfloorheight%, 0, 0, true
 
-#Sign creation
-#<Floors -3 to -1>
-#	Set SignOffset = %interfloorheight% + 9
-#
-#	#Entrance from two-way ramps
-#	#if[%floor% < -1] AddBoxSign(MT_SWEntrance, %floorid%_SWEntrance, NoEntry, OverheadSign_Black, 0.1, false, true, true, -98.75, 80, 16, 2, %SignOffset%, true)
-#	#AddBoxSign(MT_WJ1, NoEntry, %floorid%_WestJunction1, OverheadSign_Black, 0.1, true, true, true, 80, -69.5, 16, 2, %SignOffset%, true)
-#<EndFloors>
+		#Inner divider walls
+		WallOrientation = center
+		AddWall EastEdgeUR_Div1, ParkingWall, 1, 75, -20, 100, -20, %height% + 1, %height% + 1, %interfloorheight%, %interfloorheight%, 0, 0, true
+
+	#East utility rooms' doors
+		Set DTex = ServiceDoor3
+		if[%floor% = -3] Set DTex = Door1
+		Set DSTex = %DTex%Side
+
+		#Room 1
+		Set Door_MainX = 75.5
+		Set Door_MainZ = -20 + 4.5
+
+		WallOrientation = right
+		AddStdDoor DoorManager, MiriamEastU1_D1, , , false, %DTex%, %DSTex%, 0.2, right, right, 75, 75, %Door_MainX%, %Door_MainZ% + 1.5, 3, 7, Floor(%floor%).Base, 0, 0, 0, 0
+		AddStdDoor DoorManager, MiriamEastU1_D2, , , false, %DTex%, %DSTex%, 0.2, left, right, 75, 75, %Door_MainX%, %Door_MainZ% - 1.5, 3, 7, Floor(%floor%).Base, 0, 0, 0, 0
+		AddFillerWalls ConnectionWall, 0.5, %Door_MainX%, %Door_MainZ%, 6, 7, %interfloorheight%, false, 0, 0, true
+
+		#Room 1
+		Set Door_MainX = 75.5
+		Set Door_MainZ = -20 - 4.5
+
+		WallOrientation = right
+		AddStdDoor DoorManager, MiriamEastU2_D1, , , false, %DTex%, %DSTex%, 0.2, right, right, 75, 75, %Door_MainX%, %Door_MainZ% + 1.5, 3, 7, Floor(%floor%).Base, 0, 0, 0, 0
+		AddStdDoor DoorManager, MiriamEastU2_D2, , , false, %DTex%, %DSTex%, 0.2, left, right, 75, 75, %Door_MainX%, %Door_MainZ% - 1.5, 3, 7, Floor(%floor%).Base, 0, 0, 0, 0
+		AddFillerWalls ConnectionWall, 0.5, %Door_MainX%, %Door_MainZ%, 6, 7, %interfloorheight%, false, 0, 0, true
+<EndFloors>
+
+<Floor -2>
+	#Utility rooms under shafts on B2
+		#Perimeter walls
+		WallOrientation = left
+		DrawWalls = true, true, false, false, false, false
+		AddWall UnderShaftUR_Front, ParkingWall, 0.5, 55.5, -69.5, 65, -69.5, %height%, %height%, %interfloorheight%, %interfloorheight%, 0, 0, true
+		WallOrientation = right
+		AddWall UnderShaftUR_Right, ParkingWall, 0.5, 65, -69.5, 65, 25.5, %height%, %height%, %interfloorheight%, %interfloorheight%, 0, 0, true
+		AddWall UnderShaftUR_Back, ParkingWall, 0.5, 55.5, 25.5, 65, 25.5, %height%, %height%, %interfloorheight%, %interfloorheight%, 0, 0, true
+
+		#Inner divider walls
+		WallOrientation = center
+		AddWall UnderShaftUR_Div1, ParkingWall, 1, 55.5, -60, 65, -60, %height%, %height%, %interfloorheight%, %interfloorheight%, 0, 0, true
+		AddWall UnderShaftUR_Div2, ParkingWall, 1, 55.5, -40, 65, -40, %height%, %height%, %interfloorheight%, %interfloorheight%, 0, 0, true
+		AddWall UnderShaftUR_Div3, ParkingWall, 1, 55.5, -20, 65, -20, %height%, %height%, %interfloorheight%, %interfloorheight%, 0, 0, true
+		AddWall UnderShaftUR_Div4, ParkingWall, 1, 55.5, 0, 65, 0, %height%, %height%, %interfloorheight%, %interfloorheight%, 0, 0, true
+		AddWall UnderShaftUR_Div5, ParkingWall, 1, 55.5, 20, 65, 20, %height%, %height%, %interfloorheight%, %interfloorheight%, 0, 0, true
+
+	#East utility rooms' doors
+		#Room 1
+		Set DTex = Door1
+		Set DSTex = %DTex%Side
+		Set Door_MainX = 65 - 2.5
+		Set Door_MainZ = -69.5
+
+		WallOrientation = left
+		AddStdDoor DoorManager, MiriamUS_U1_Door, , , false, %DTex%, %DSTex%, 0.2, front, front, 75, 75, %Door_MainX%, %Door_MainZ%, 3, 7, Floor(%floor%).Base, 0, 0, 0, 0
+		AddFillerWalls ConnectionWall, 0.5, %Door_MainX%, %Door_MainZ%, 3, 7, %interfloorheight%, true, 0, 0, true
+
+		#Room 2
+		Set DTex = ServiceDoor2
+		Set DSTex = %DTex%Side
+		Set Door_MainX = 65 - 0.5
+		Set Door_MainZ = -40 - 2.5
+
+		WallOrientation = left
+		AddStdDoor DoorManager, MiriamUS_U2_Door, , , false, %DTex%, %DSTex%, 0.2, right, left, 75, 75, %Door_MainX%, %Door_MainZ%, 3, 7, Floor(%floor%).Base, 0, 0, 0, 0
+		AddFillerWalls ConnectionWall, 0.5, %Door_MainX%, %Door_MainZ%, 3, 7, %interfloorheight%, false, 0, 0, true
+
+		#Room 3
+		Set Door_MainX = 65 - 0.5
+		Set Door_MainZ = -40 + 2.5
+
+		WallOrientation = left
+		AddStdDoor DoorManager, MiriamUS_U3_Door, , , false, %DTex%, %DSTex%, 0.2, left, left, 75, 75, %Door_MainX%, %Door_MainZ%, 3, 7, Floor(%floor%).Base, 0, 0, 0, 0
+		AddFillerWalls ConnectionWall, 0.5, %Door_MainX%, %Door_MainZ%, 3, 7, %interfloorheight%, false, 0, 0, true
+
+		#Room 4
+		Set Door_MainX = 65 - 0.5
+		Set Door_MainZ = 0 - 2.5
+
+		WallOrientation = left
+		AddStdDoor DoorManager, MiriamUS_U2_Door, , , false, %DTex%, %DSTex%, 0.2, right, left, 75, 75, %Door_MainX%, %Door_MainZ%, 3, 7, Floor(%floor%).Base, 0, 0, 0, 0
+		AddFillerWalls ConnectionWall, 0.5, %Door_MainX%, %Door_MainZ%, 3, 7, %interfloorheight%, false, 0, 0, true
+
+		#Room 5
+		Set Door_MainX = 65 - 0.5
+		Set Door_MainZ = 0 + 2.5
+
+		WallOrientation = left
+		AddStdDoor DoorManager, MiriamUS_U3_Door, , , false, %DTex%, %DSTex%, 0.2, left, left, 75, 75, %Door_MainX%, %Door_MainZ%, 3, 7, Floor(%floor%).Base, 0, 0, 0, 0
+		AddFillerWalls ConnectionWall, 0.5, %Door_MainX%, %Door_MainZ%, 3, 7, %interfloorheight%, false, 0, 0, true
+
+		#Room 6
+		Set DTex = ServiceDoor3
+		Set DSTex = %DTex%Side
+		Set Door_MainX = 65 - 2.5
+		Set Door_MainZ = 25.5
+
+		WallOrientation = right
+		AddStdDoor DoorManager, MiriamUS_U4_Door, , , false, %DTex%, %DSTex%, 0.2, front, back, 75, 75, %Door_MainX%, %Door_MainZ%, 3, 7, Floor(%floor%).Base, 0, 0, 0, 0
+		AddFillerWalls ConnectionWall, 0.5, %Door_MainX%, %Door_MainZ%, 3, 7, %interfloorheight%, true, 0, 0, true
+<EndFloor>
 
 ########################################
 

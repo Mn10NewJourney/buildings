@@ -1126,20 +1126,23 @@ DrawWalls = false, true, false, false, false, false
 	if[%floor% < -1] CreateFlr(WZ_NorthwestUF3, ParkingFloor, 0.5, -369, 475.5, -350, 500, 0, true)
 	CreateFlr(WZ_SouthUtilityFloor1, ParkingFloor, 0.5, -130.5, -80, -90, -59, 0, true)
 	CreateFlr(WZ_SouthUtilityFloor2, ParkingFloor, 0.5, -251, -70, -209, -59, 0, true)
-	CreateFlr(WZ_SouthUtilityFloor3, ParkingFloor, 0.5, -251, -59, -209, -19, 0, true) #Freight elevator lobby
+	if[%floor% = -1] CreateFlr(WZ_SouthUtilityFloor3, ParkingFloor, 0.5, -251, -59, -209, -19, 0, true) #Freight elevator lobby
+	if[%floor% < -1] CreateFlr(WZ_SouthUtilityFloor3A, ParkingFloor, 0.5, -251, -59, -239, -19, 0, true)
+	if[%floor% < -1] CreateFlr(WZ_SouthUtilityFloor3B, ParkingFloor, 0.5, -239, -59, -209, -49, 0, true)
+	if[%floor% < -1] CreateFlr(WZ_SouthUtilityFloor3C, ParkingFloor, 0.5, -239, -49, -228.5, -19, 0, true)
 	CreateFlr(WZ_SouthUtilityFloor4, ParkingFloor, 0.5, -227, -91, -209, -70, 0, true) #Freight elevator lobby
 	CreateFlr(WZ_TrolleyReturnArea1, ParkingFloor, 0.5, -209, -91, -169, -59, 0, true)
 
 	Set EX = 5 #Extra value for "WZ_WestUtilityFloor2" only
-	if[%floor% = -2] Set EX = 1
+	if[%floor% < -1] Set EX = 1
 
 	CreateFlr(WZ_WestUtilityFloor1, ParkingFloor, 0.5, -416, -161, -369, -89, 0, true)
 	CreateFlr(WZ_WestUtilityFloor2, ParkingFloor, 0.5, -416, 100 - 5, -369, 100 + %EX%, 0, true)
 	CreateFlr(WZ_WestUtilityFloor3, ParkingFloor, 0.5, -416, 299, -392, 500, 0, true)
 
 	#Utility floors under ramps
-	if[%floor% = -2] CreateFlr(WZ_WUF_UnderEntranceRamp, ParkingFloor, 0.5, -416, -89, -392, 60, 0, true)
-	if[%floor% = -2] CreateFlr(WZ_WUF_UnderExitRamp, ParkingFloor, 0.5, -416, 101, -392, 260, 0, true)
+	if[%floor% < -1] CreateFlr(WZ_WUF_UnderEntranceRamp, ParkingFloor, 0.5, -416, -89, -392, 60, 0, true)
+	if[%floor% < -1] CreateFlr(WZ_WUF_UnderExitRamp, ParkingFloor, 0.5, -416, 101, -392, 260, 0, true)
 
 		#Escalator lobby floors
 		CreateFlr(WZ_EscLobbyFlr1, Sidewalk, 0.5, -172 - 5, 60, -172, 100, 0, true)
@@ -1155,7 +1158,6 @@ DrawWalls = false, true, false, false, false, false
 
 	DrawWalls = true, true, true, true, false, false
 	AddWall WestEscLbyWall_Int, ParkingLobbyWall, -39, -172 + 0.5, 99.5, -128 - 0.5, 99.5, %height% + 1, %height% + 1, %interfloorheight%, %interfloorheight%, 0, 0, true
-
 
 		#SET FOR ALL CORRESPONDING DOORS/WINDOWS
 		Set EntireHeight = 9 #Lobby ceiling height
@@ -1352,6 +1354,7 @@ DrawWalls = false, true, false, false, false, false
 		AddFloor WestParking_CC6, ParkingSpaceX, 0, -240 - 18, 221, -240, 221 + (8.5 * 2), %Offset%, %Offset%, -1, 2, true
 
 		AddFloor WestParking_CC7, ParkingSpaceX, 0, -209 - 18, 0 - (8.5 * 2), -209, 0 + (8.5 * 2), %Offset%, %Offset%, -1, 4, true
+		if[%floor% < -1] AddFloor WestParking_CC7A, ParkingSpaceX, 0, -209 - 18, -21 - (8.5 * 3), -209, -21, %Offset%, %Offset%, -1, 3, true
 		AddFloor WestParking_CC8, ParkingSpaceX, 0, -209 - 18, 40 - (8.5 * 2), -209, 40 + (8.5 * 2), %Offset%, %Offset%, -1, 4, true
 		AddFloor WestParking_CC9, ParkingSpaceX, 0, -209 - 18, 80 - (8.5 * 2), -209, 80 + (8.5 * 2), %Offset%, %Offset%, -1, 4, true
 		AddFloor WestParking_CC10, ParkingSpaceX, 0, -209 - 18, 120 - (8.5 * 2), -209, 120 + (8.5 * 2), %Offset%, %Offset%, -1, 4, true
@@ -6994,7 +6997,7 @@ ShowFullStairs 10 = always
 
 	AddBoxSign(Z2_Sign1_%floorid%, Z2_Sign1_%floorid%, Basement_NoEntry, OHS_Box, 0.5, true, true, true, -352.5, -60 - %EX%, 16, 2, %SignOffset%, true)
 	AddBoxSign(Z2_Sign2_%floorid%, Z2_Sign2_%floorid%, Basement_NoEntry, OHS_Box, 0.5, true, true, true, -352.5, 140 + 20, 16, 2, %SignOffset%, true)
-	AddBoxSign(Z2_Sign3_%floorid%, Basement_NoEntry, Z2_Sign3_%floorid%, OHS_Box, 0.5, true, true, true, -150, -90, 16, 2, %SignOffset%, true)
+	AddBoxSign(Z2_Sign3_%floorid%, Basement_NoEntry, Z2_Sign3_%floorid%, OHS_Box, 0.5, true, true, true, -150, -90 - 15, 16, 2, %SignOffset%, true)
 	AddBoxSign(Z2_Sign4_%floorid%, Z2_Sign4_%floorid%, Basement_NoEntry, OHS_Box, 0.5, false, true, true, -130, 160, 16, 2, %SignOffset%, true)
 	AddBoxSign(Z2_Sign5_%floorid%, Z2_Sign5_%floorid%, Basement_NoEntry, OHS_Box, 0.5, true, true, true, -352.5, 260, 16, 2, %SignOffset%, true)
 	AddBoxSign(Z2_Sign6_%floorid%, Basement_NoEntry, Z2_Sign6_%floorid%, OHS_Box, 0.5, true, true, true, -105, 180, 16, 2, %SignOffset%, true)
@@ -7165,17 +7168,14 @@ ShowFullStairs 10 = always
 
 		#Arrows west of Office Zone (Miriam Tower)
 		AddFloor MiriamWest_Arrow1, StraightArrow1Z, 0, -387.5 - (3 * 2), -510 - (3 * 2), -387.5 + (3 * 2), -510 + (3 * 2), %Offset%, %Offset%, 1, 1, true
-		#AddFloor MiriamWest_Arrow2, StraightArrow1Z, 0, -387.5 - (3 * 2), -430 - (3 * 2), -387.5 + (3 * 2), -430 + (3 * 2), %Offset%, %Offset%, 1, 1, true
-		if[%floor% > -3] AddFloor MiriamWest_Arrow3, StraightArrow2Z, 0, -387.5 - (3 * 2), -380 - (3 * 2), -387.5 + (3 * 2), -380 + (3 * 2), %Offset%, %Offset%, -1, 1, true
-		if[%floor% = -3] AddFloor MiriamWest_Arrow3, TurnArrow1Z, 0, -387.5 - (3 * 2), -380 - (3 * 2), -387.5 + (3 * 2), -380 + (3 * 2), %Offset%, %Offset%, -1, 1, true
-		#if[%floor% > -3] AddFloor MiriamWest_Arrow4, U-TurnArrow1Z, 0, -399.6 - (4), -330 - (3 * 2), -399.6 + (4), -330 + (3 * 2), %Offset%, %Offset%, 1, -1, true
-		#AddFloor MiriamWest_Arrow4/1, TurnArrow1X, 0, -375 - (3 * 2), -330 - (3 * 2), -375 + (3 * 2), -330 + (3 * 2), %Offset%, %Offset%, 1, 1, true
-		if[%floor% > -3] AddFloor MiriamWest_Arrow4/2, TurnArrow1X, 0, -375 - (3 * 2), -336 - (3 * 2), -375 + (3 * 2), -336 + (3 * 2), %Offset%, %Offset%, 1, 1, true
-		if[%floor% > -3] AddFloor MiriamWest_Arrow4/2, StraightArrow2X, 0, -375 - (3 * 2), -351 - (3 * 2), -375 + (3 * 2), -351 + (3 * 2), %Offset%, %Offset%, 1, 1, true
+		if[%floor% > -3] AddFloor MiriamWest_Arrow2, StraightArrow2Z, 0, -387.5 - (3 * 2), -380 - (3 * 2), -387.5 + (3 * 2), -380 + (3 * 2), %Offset%, %Offset%, -1, 1, true
+		if[%floor% = -3] AddFloor MiriamWest_Arrow2, TurnArrow1Z, 0, -387.5 - (3 * 2), -380 - (3 * 2), -387.5 + (3 * 2), -380 + (3 * 2), %Offset%, %Offset%, -1, 1, true
+		#if[%floor% > -3] AddFloor MiriamWest_Arrow3, TurnArrow1X, 0, -375 - (3 * 2), -336 - (3 * 2), -375 + (3 * 2), -336 + (3 * 2), %Offset%, %Offset%, 1, 1, true
+		if[%floor% > -3] AddFloor MiriamWest_Arrow3, StraightArrow2X, 0, -375 - (3 * 2), -342 - (3 * 2), -375 + (3 * 2), -342 + (3 * 2), %Offset%, %Offset%, 1, 1, true
 
 		#if[%floor% > -3] AddFloor MiriamWest_Divider1, NoParkingX, 0, -404, -342 - 3, -389, -342, %Offset%, %Offset%, 1, -1, true
 		#if[%floor% > -3] AddFloor MiriamWest_Divider2, WhiteIslandX, 0, -389, -342 - 3, -369, -342, %Offset%, %Offset%, 1, -1, true
-		if[%floor% > -3] AddFloor MiriamWest_DL1, WhiteLine, 0, -404 + 0.25, -342 - 0.25, -369, -342 + 0.25, %Offset%, %Offset%, 1, 1, true
+		if[%floor% > -3] AddFloor MiriamWest_DL1, WhiteLine, 0, -404 + 0.25, -342 - 0.25, -369 - 18, -342 + 0.25, %Offset%, %Offset%, 1, 1, true
 		if[%floor% > -3] AddFloor MiriamWest_DL2, WhiteLine, 0, -404 - 0.25, -342 - 0.25, -404 + 0.25, -320, %Offset%, %Offset%, 1, 1, true
 
 		if[%floor% = -1] AddFloor MiriamWest_Arrow5, StraightArrow1Z, 0, -350 - (3 * 2), -308 - (3 * 2), -350 + (3 * 2), -308 + (3 * 2), %Offset%, %Offset%, 1, 1, true
