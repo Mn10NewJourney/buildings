@@ -284,51 +284,6 @@
 			Load data/Melvin/Aceheart/glassdoor_trans_darker_side.png, DGShaftDoors2Side, -1, 1, false
 			Load data/EG881/elevdoortrim_black.jpg, DGShaftDoors_Trim, 1, 1, false #EG881
 
-		#Service elevators (TBD)
-
-	#Hitachi Square fixtures (Passenger elevators, original)
-		#Call buttons
-		Load data/Old_Hitachi_Elevator/CallButtons/Up.png, ButtonUp, 1, 1, false
-		Load data/Old_Hitachi_Elevator/CallButtons/UpLit.png, ButtonUpLit, 1, 1, false
-		Load data/Old_Hitachi_Elevator/CallButtons/Down.png, ButtonDown, 1, 1, false
-		Load data/Old_Hitachi_Elevator/CallButtons/DownLit.png, ButtonDownLit, 1, 1, false
-
-		#Car buttons
-		Load data/Old_Hitachi_Elevator/Hitachi_Computer_Control/Open_OpaqueUnlit.png, ButtonOpen, 1, 1, false
-		Load data/Old_Hitachi_Elevator/Hitachi_Computer_Control/Close_OpaqueUnlit.png, ButtonClose, 1, 1, false
-
-		Load data/Old_Hitachi_Elevator/Hitachi_Computer_Control/FloorUnlit.png, Button, 1, 1, false
-		Load data/Old_Hitachi_Elevator/Hitachi_Computer_Control/FloorLit.png, ButtonLit, 1, 1, false
-
-		AddTextRange 1, 2, Button, ButtonB%number%, nimbus_sans_bold.ttf, 45, B%number%, 100, 81, 207, 165, center, center, 255, 255, 255, false
-		AddTextRange 1, 2, ButtonLit, ButtonLitB%number%, nimbus_sans_bold.ttf, 45, B%number%, 100, 81, 207, 165, center, center, 255, 255, 255, false
-		AddTextRange 1, 8, Button, Button%number%, nimbus_sans_bold.ttf, 45, %number%, 100, 81, 207, 165, center, center, 255, 255, 255, false
-		AddTextRange 1, 8, ButtonLit, ButtonLit%number%, nimbus_sans_bold.ttf, 45, %number%, 100, 81, 207, 165, center, center, 255, 255, 255, false
-
-		AddText Button, TextButtonOpen, nimbus_sans_bold.ttf, 22, OPEN, 100, 81, 207, 165, center, center, 255, 255, 255, false
-		AddText Button, TextButtonClose, nimbus_sans_bold.ttf, 22, CLOSE, 100, 81, 207, 165, center, center, 255, 255, 255, false
-
-		Load data/otis67/Otis67_Alum_Modern_button_Alarm.gif, ButtonAlarm, 1, 1, false
-		Load data/Melvin/blank_long2.png, ButtonBlank, 1, 1, false
-		Load data/black.jpg, BlackPanel, 1, 1, false
-		AddText ButtonBlank, ButtonAlarm_LabelTemp, nimbus_sans_bold.ttf, 28, EMERGENCY, 0, 0, 256, 64, center, center, 255, 255, 255, false
-		AddText ButtonAlarm_LabelTemp, ButtonAlarm_Label, nimbus_sans_bold.ttf, 28, CALL, 0, 64, 256, 128, center, center, 255, 255, 255, false
-
-		#Inside indicators
-		Load data/ACME Floor Indicator/ACME Floor Indicator.jpg, IndBack, 1, 1, false
-		AddTextRange 1, 2, IndBack, Ind_ButtonB%number%, acme_led.ttf, 180, B%number%, -1, -1, -1, -1, center, center, 255, 0, 0, false
-		AddTextRange 1, 8, IndBack, Ind_Button%number%, acme_led.ttf, 180, _%number%, -1, -1, -1, -1, center, center, 255, 0, 0, false
-
-		#Outside indicator sets
-		Load data/ACME Floor Indicator/Resized/ACME Floor Indicator.jpg, IndBack2, 1, 1, false
-		AddTextRange 1, 2, IndBack2, OutsideInd_ButtonB%number%, acme_led.ttf, 240, B%number%, -1, -1, -1, -1, center, center, 255, 0, 0, false
-		AddTextRange 1, 8, IndBack2, OutsideInd_Button%number%, acme_led.ttf, 240, _%number%, -1, -1, -1, -1, center, center, 255, 0, 0, false
-
-		Load data/Old_Hitachi_Elevator/LanternUpUnlit.png, LanternUp, 1, 1, false
-		LoadAnimated data/Old_Hitachi_Elevator/LanternUpLit.png, data/Old_Hitachi_Elevator/LanternUpUnlit.png, data/Old_Hitachi_Elevator/LanternUpLit.png, LanternUpLit, 0.5, 1, 1, false
-		Load data/Old_Hitachi_Elevator/LanternDownUnlit.png, LanternDown, 1, 1, false
-		LoadAnimated data/Old_Hitachi_Elevator/LanternDownLit.png, data/Old_Hitachi_Elevator/LanternDownUnlit.png, data/Old_Hitachi_Elevator/LanternDownLit.png, LanternDownLit, 0.5, 1, 1, false
-
 	#Signs
 		#Elevator bank signs
 		Load data/Melvin/SpacetimePlaza/Monica/ExpressElevSign.png, ExpressElevSign, 1, 1, false
@@ -580,10 +535,11 @@ Set Garden_Offset2 = Floor(0).Base + 4
 		CreateFlr(MonicaDS_WestCoreFloor2, ParkingFloor, 0.5, -%1%, 15, -%1% + 21, 40, 0, true)
 		CreateFlr(MonicaDS_WestCoreFloor3, ParkingFloor, 0.5, -%1%, -28, -%1% + 21, -15, 0, true)
 
-		CreateFlr(MonicaDS_FEBase, ParkingFloor, 0.5, -%1%, 40, -%1% + 21, %2%, 0, true)
+		if[%floor% < -1] CreateFlr(MonicaDS_FEBase, ParkingFloor, 0.5, -%1%, 40, -%1% + 21, %2%, 0, true)
+		if[%floor% = -1] CreateFlr(MonicaDS_FEBase, ParkingFloor, 0.5, -%1%, 69, -%1% + 21, %2%, 0, true)
 	
 		CreateFlr(MonicaDS_NUtilityFloor, ParkingFloor, 0.5, -%1% + 21, %2% - 12, %1% + 150, %2%, 0, true)
-		CreateFlr(MonicaDS_SWUtilityFloor, ParkingFloor, 0.5, -%1%, -%2%, -%1% + 21, -89, 0, true)
+		if[%floor% < -1] CreateFlr(MonicaDS_SWUtilityFloor, ParkingFloor, 0.5, -%1%, -%2%, -%1% + 21, -89, 0, true)
 
 	#Ceilings
 	FloorOrientation = bottom
@@ -639,7 +595,7 @@ Set Garden_Offset2 = Floor(0).Base + 4
 		WallOrientation = right
 		DrawWalls = true, true, true, true, false, false
 		AddWall MDS_WestLobbyWall_Ext, ParkingWall, 11, -99, -15, -99, 15, %height% + 1, %height% + 1, %interfloorheight%, %interfloorheight%, 0, 0, true
-		DrawWalls = true, fa;se, true, true, false, false
+		DrawWalls = true, false, true, true, false, false
 		AddWall MDS_WestLobbyWall_Int, ParkingLobbyWall, -10.5, -110, -15 + 0.5, -110, 15 - 0.5, 9, 9, %interfloorheight%, %interfloorheight%, 0, 0, true
 
 			#Doors
@@ -790,7 +746,9 @@ Set Garden_Offset2 = Floor(0).Base + 4
 		AddFloor Parking_W7, ParkingSpaceX, 0, -61, -51 - (8.5 * 2), -61 + 18, -51, %Offset%, %Offset%, 1, 2, true
 
 		AddFloor Parking_W11, ParkingSpaceX, 0, -99 - 18, -30 - (8.5 * 2), -99, -30, %Offset%, %Offset%, -1, 2, true
-		AddFloor Parking_W12, ParkingSpaceX, 0, -99 - 18, -70 - (8.5 * 2), -99, -70 + (8.5 * 2), %Offset%, %Offset%, -1, 4, true
+		if[%floor% = -1] AddFloor Parking_W12, ParkingSpaceX, 0, -99 - 18, -51 - (8.5 * 1), -99, -51, %Offset%, %Offset%, -1, 1, true
+		if[%floor% < -1] AddFloor Parking_W12, ParkingSpaceX, 0, -99 - 18, -70 - (8.5 * 2), -99, -70 + (8.5 * 2), %Offset%, %Offset%, -1, 4, true
+		if[%floor% = -1] AddFloor Parking_W13, ParkingSpaceX, 0, -99 - 18, -110 - (8.5 * 2), -99, -110 + (8.5 * 2), %Offset%, %Offset%, -1, 4, true
 
 		#North of east elevators
 		AddFloor Parking_N1, ParkingSpaceZ, 0, 40 - (8.5 * 2), 71 - 18, 40 + (8.5 * 2), 71, %Offset%, %Offset%, 4, -1, true
@@ -971,14 +929,16 @@ Set Garden_Offset2 = Floor(0).Base + 4
 
 	#Signs
 	Load data/Melvin/SpacetimePlaza/Parking_East1/SouthEntrance.png, SouthEntrance, 1, 1, false
-	Load data/Melvin/SpacetimePlaza/Parking_East1/UpToB1.png, UpToB1, 1, 1, false
-	Load data/Melvin/SpacetimePlaza/Parking_East1/DownToB2.png, DownToB2, 1, 1, false
+	#Load data/Melvin/SpacetimePlaza/Parking_East1/UpToB1A.png, UpToB1, 1, 1, false
+	#Load data/Melvin/SpacetimePlaza/Parking_East1/DownToB2A.png, DownToB2, 1, 1, false
 	Load data/Melvin/SpacetimePlaza/Parking_East1/NoEntry.png, NoEntry, 1, 1, false
 	Load data/Melvin/SpacetimePlaza/Parking_East1/Parking.png, Parking, 1, 1, false
 	Load data/Melvin/SpacetimePlaza/Parking_East1/ParkingExit.png, ParkingExit, 1, 1, false
 	Load data/Melvin/SpacetimePlaza/Parking_East1/Parking_NoLeft.png, Parking_NoLeft, 1, 1, false
 	Load data/Melvin/SpacetimePlaza/Parking_East1/Parking_NoRight.png, Parking_NoRight, 1, 1, false
 
+	Load data/Melvin/SpacetimePlaza/Parking_East1/ParkingLeft.png, ParkingLeft, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/Parking_East1/ParkingLeftExit.png, ParkingLeftExit, 1, 1, false
 	Load data/Melvin/SpacetimePlaza/Parking_East1/ParkingRight.png, ParkingRight, 1, 1, false
 	Load data/Melvin/SpacetimePlaza/Parking_East1/ParkingRightExit.png, ParkingRightExit, 1, 1, false
 
@@ -995,15 +955,18 @@ Set Garden_Offset2 = Floor(0).Base + 4
 	if[%floor% = -1] Set ExtraSuffix = Exit
 
 	#North ends
-	AddBoxSign(MDS_NorthEnd1, Parking_NoRight, NoEntry, OverheadSign_Black, 0.1, false, true, true, 60, 85, 16, 2, %SignOffset%, true)
+	AddBoxSign(MDS_NorthEnd1, NoEntry, Parking_NoLeft, OverheadSign_Black, 0.1, false, true, true, 180, 85, 16, 2, %SignOffset%, true)
 	#AddBoxSign(MDS_NorthEnd2, NoRight, NoEntry_Short, OverheadSign_Black, 0.1, false, true, true, -20, 85 - 8 + 2.5, 5, 2, %SignOffset%, true)
 
 	#Driving lanes
-	AddBoxSign(MDS_DrivingLane1, NoEntry, ParkingRight%ExtraSuffix%, OverheadSign_Black, 0.1, true, true, true, 240, -90, 16, 2, %SignOffset%, true)
-	AddBoxSign(MDS_DrivingLane2, NoEntry, ParkingRight%ExtraSuffix%, OverheadSign_Black, 0.1, true, true, true, 160, -90, 16, 2, %SignOffset%, true)
-	AddBoxSign(MDS_DrivingLane2A, Parking, NoEntry, OverheadSign_Black, 0.1, true, true, true, 80 + 3, -90, 16, 2, %SignOffset%, true)
-	#AddBoxSign(MDS_DrivingLane3, Parking, NoEntry, OverheadSign_Black, 0.1, true, true, true, 0, -90, 16, 2, %SignOffset%, true)
-	AddBoxSign(MDS_DrivingLane4, Parking, NoEntry, OverheadSign_Black, 0.1, true, true, true, -80, -90, 16, 2, %SignOffset%, true)
+	AddBoxSign(MDS_DrivingLane1, ParkingLeft%ExtraSuffix%, NoEntry, OverheadSign_Black, 0.1, true, true, true, 240, 70, 16, 2, %SignOffset%, true)
+	AddBoxSign(MDS_DrivingLane2, ParkingLeft%ExtraSuffix%, NoEntry, OverheadSign_Black, 0.1, true, true, true, 160, 70, 16, 2, %SignOffset%, true)
+	AddBoxSign(MDS_DrivingLane2A, NoEntry, ParkingRight%ExtraSuffix%, OverheadSign_Black, 0.1, true, true, true, 80 + 3, -90, 16, 2, %SignOffset%, true)
+	AddBoxSign(MDS_DrivingLane2B, NoEntry, Parking_NoRight, OverheadSign_Black, 0.1, false, true, true, 100, -110, 16, 2, %SignOffset%, true)
+
+	AddBoxSign(MDS_DrivingLane3, ParkingRight, NoEntry, OverheadSign_Black, 0.1, false, true, true, -60, -110, 16, 2, %SignOffset%, true)
+	AddBoxSign(MDS_DrivingLane3A, NoEntry, ParkingLeft, OverheadSign_Black, 0.1, false, true, true, -20, -110, 16, 2, %SignOffset%, true)
+	AddBoxSign(MDS_DrivingLane4, NoEntry, ParkingLeft, OverheadSign_Black, 0.1, true, true, true, -80, -90, 16, 2, %SignOffset%, true)
 <EndFloors>
 
 ########################################
@@ -1240,7 +1203,7 @@ Set Garden_Offset2 = Floor(0).Base + 4
 	if[%floor% ! 4 & %floor% ! 7] AtriumRails-East()
 <EndFloors>
 
-#Parking escalator railings (Added on xx November 2026)
+#Parking escalator railings (Added on 19-20 November 2026)
 <Floor -1>
 	TexPrefix() #Wall textures
 	Set Suffix = LobbyWall2
@@ -1369,7 +1332,7 @@ Set Texture = BLKEntDoor
 Set Texture = Door88
 Set ShiftBy = 85
 
-<Floors 0 to 8>
+<Floors 2 to 8>
 	TexPrefix() #Set texture prefixes
 	Set WinHeight = 10 #Entrance windows' height
 
@@ -1387,6 +1350,13 @@ Set ShiftBy = 85
 	if[%floor% ! 7] Add3DWindows(WestEntrance_WinTop, %Door_MainX%, %Door_MainZ%, left, 6, %WinHeight% - 7.5, 7.25, MainWindowsIntB, MainWindowsIntB, %5%Wall, 0.5, 1/4, 1)
 	if[%floor% ! 7] Add3DWindows(WestEntrance_WinSide1, %Door_MainX%, %Door_MainZ% - 3 - 1.5, left, 2.5, %WinHeight% - 0.5, 0.25, MainWindowsIntB, MainWindowsIntB, %5%Wall, 0.5, 1/4, 1)
 	if[%floor% ! 7] Add3DWindows(WestEntrance_WinSide2, %Door_MainX%, %Door_MainZ% + 3 + 1.5, left, 2.5, %WinHeight% - 0.5, 0.25, MainWindowsIntB, MainWindowsIntB, %5%Wall, 0.5, 1/4, 1)
+<EndFloors>
+
+#Filler walls linking to LMH Shopping Area
+<Floors 0 to 1>
+	WallOrientation = left
+	if[%floor% = 0] AddFillerWalls Blank, 0.5, -%1%, -15 - 17.5, 30, 15, %interfloorheight%, false, 0, 0, true
+	if[%floor% = 1] AddFillerWalls Blank, 0.5, -%1%, %Door_MainZ%, 12, 15, %interfloorheight%, false, 0, 0, true
 <EndFloors>
 
 ########################################
@@ -2044,6 +2014,53 @@ ShowFullShaft 3 = true
 ##--------------------------------------------------------------------------------##
 
 #Elevators
+
+#ADD ELEVATOR FIXTURES (December 7, 2026)
+<Textures>
+	#Hitachi Square fixtures (Passenger elevators, original)
+		#Call buttons
+		Load data/Old_Hitachi_Elevator/CallButtons/Up.png, ButtonUp, 1, 1, false
+		Load data/Old_Hitachi_Elevator/CallButtons/UpLit.png, ButtonUpLit, 1, 1, false
+		Load data/Old_Hitachi_Elevator/CallButtons/Down.png, ButtonDown, 1, 1, false
+		Load data/Old_Hitachi_Elevator/CallButtons/DownLit.png, ButtonDownLit, 1, 1, false
+
+		#Car buttons
+		Load data/Old_Hitachi_Elevator/Hitachi_Computer_Control/Open_OpaqueUnlit.png, ButtonOpen, 1, 1, false
+		Load data/Old_Hitachi_Elevator/Hitachi_Computer_Control/Close_OpaqueUnlit.png, ButtonClose, 1, 1, false
+
+		Load data/Old_Hitachi_Elevator/Hitachi_Computer_Control/FloorUnlit.png, Button, 1, 1, false
+		Load data/Old_Hitachi_Elevator/Hitachi_Computer_Control/FloorLit.png, ButtonLit, 1, 1, false
+
+		AddTextRange 1, 2, Button, ButtonB%number%, nimbus_sans_bold.ttf, 45, B%number%, 100, 81, 207, 165, center, center, 255, 255, 255, false
+		AddTextRange 1, 2, ButtonLit, ButtonLitB%number%, nimbus_sans_bold.ttf, 45, B%number%, 100, 81, 207, 165, center, center, 255, 255, 255, false
+		AddTextRange 1, 8, Button, Button%number%, nimbus_sans_bold.ttf, 45, %number%, 100, 81, 207, 165, center, center, 255, 255, 255, false
+		AddTextRange 1, 8, ButtonLit, ButtonLit%number%, nimbus_sans_bold.ttf, 45, %number%, 100, 81, 207, 165, center, center, 255, 255, 255, false
+
+		AddText Button, TextButtonOpen, nimbus_sans_bold.ttf, 22, OPEN, 100, 81, 207, 165, center, center, 255, 255, 255, false
+		AddText Button, TextButtonClose, nimbus_sans_bold.ttf, 22, CLOSE, 100, 81, 207, 165, center, center, 255, 255, 255, false
+
+		Load data/otis67/Otis67_Alum_Modern_button_Alarm.gif, ButtonAlarm, 1, 1, false
+		Load data/Melvin/blank_long2.png, ButtonBlank, 1, 1, false
+		Load data/black.jpg, BlackPanel, 1, 1, false
+		AddText ButtonBlank, ButtonAlarm_LabelTemp, nimbus_sans_bold.ttf, 28, EMERGENCY, 0, 0, 256, 64, center, center, 255, 255, 255, false
+		AddText ButtonAlarm_LabelTemp, ButtonAlarm_Label, nimbus_sans_bold.ttf, 28, CALL, 0, 64, 256, 128, center, center, 255, 255, 255, false
+
+		#Inside indicators
+		Load data/ACME Floor Indicator/ACME Floor Indicator.jpg, IndBack, 1, 1, false
+		AddTextRange 1, 2, IndBack, Ind_ButtonB%number%, acme_led.ttf, 180, B%number%, -1, -1, -1, -1, center, center, 255, 0, 0, false
+		AddTextRange 1, 8, IndBack, Ind_Button%number%, acme_led.ttf, 180, _%number%, -1, -1, -1, -1, center, center, 255, 0, 0, false
+
+		#Outside indicator sets
+		Load data/ACME Floor Indicator/Resized/ACME Floor Indicator.jpg, IndBack2, 1, 1, false
+		AddTextRange 1, 2, IndBack2, OutsideInd_ButtonB%number%, acme_led.ttf, 240, B%number%, -1, -1, -1, -1, center, center, 255, 0, 0, false
+		AddTextRange 1, 8, IndBack2, OutsideInd_Button%number%, acme_led.ttf, 240, _%number%, -1, -1, -1, -1, center, center, 255, 0, 0, false
+
+		Load data/Old_Hitachi_Elevator/LanternUpUnlit.png, LanternUp, 1, 1, false
+		LoadAnimated data/Old_Hitachi_Elevator/LanternUpLit.png, data/Old_Hitachi_Elevator/LanternUpUnlit.png, data/Old_Hitachi_Elevator/LanternUpLit.png, LanternUpLit, 0.5, 1, 1, false
+		Load data/Old_Hitachi_Elevator/LanternDownUnlit.png, LanternDown, 1, 1, false
+		LoadAnimated data/Old_Hitachi_Elevator/LanternDownLit.png, data/Old_Hitachi_Elevator/LanternDownUnlit.png, data/Old_Hitachi_Elevator/LanternDownLit.png, LanternDownLit, 0.5, 1, 1, false
+<EndTextures>
+
 #Turn off idle sounds
 <Elevators 1 to 8>
 	CarIdleSound = 
@@ -3357,4 +3374,80 @@ ShowFullStairs 2 = always
 
 	if[%floor% ! 7 & %floor% ! 9] AddBoxSign(Stair%25%_SignMain, %SignTex%, StainlessSteel, StainlessSteel, 0.1, true, true, true, %21% - %23% + 2, %22% - %24% - 0.55, 1.8, 0.9, %interfloorheight% + 7.2, true)
 	if[%floor% = 0] AddBoxSign(Stair%25%_SignStreet, ExitSign, StainlessSteel, StainlessSteel, 0.1, true, true, true, %21% - %23% + 2, %22% + %24% - 0.05, 1.8, 0.9, %interfloorheight% + 7.2, true)
+<EndFloors>
+
+################################################################################
+
+#PARKING SIGNS + ROAD SURFACE MARKINGS
+
+#Load new textures
+<Textures>
+	#Sign background
+	Load data/panel-back3.jpg, OHS_Box, 1, 1, false
+	Load data/gray2.jpg, OHS_Box2, 1, 1, true
+
+	#Square-shaped signs
+	#Load data/Melvin/SpacetimePlaza/LuminaParking/ExitL.png, Lumina_ExitL, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/LuminaParking/ExitR.png, Lumina_ExitR, 1, 1, false
+	#Load data/Melvin/SpacetimePlaza/LuminaParking/NoLeft.png, Lumina_NoLeft, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/LuminaParking/NoRight.png, Lumina_NoRight, 1, 1, false
+	#Load data/Melvin/SpacetimePlaza/LuminaParking/ParkingLeft.png, Lumina_ParkingLeft, 1, 1, false
+	#Load data/Melvin/SpacetimePlaza/LuminaParking/ParkingRight.png, Lumina_ParkingRight, 1, 1, false
+
+	#----------------------------------------
+
+	#Road Markings (Flipped in floor creation code)
+	Load data/Melvin/SpacetimePlaza/Arrows/StraightArrow1X.png, StraightArrow1X, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/Arrows/StraightArrow1Z.png, StraightArrow1Z, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/Arrows/StraightArrow2X.png, StraightArrow2X, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/Arrows/StraightArrow2Z.png, StraightArrow2Z, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/Arrows/StraightArrow3X.png, StraightArrow3X, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/Arrows/StraightArrow3Z.png, StraightArrow3Z, 1, 1, false
+
+	Load data/Melvin/SpacetimePlaza/Arrows/TurnArrow1X.png, TurnArrow1X, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/Arrows/TurnArrow1Z.png, TurnArrow1Z, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/Arrows/TurnArrow2X.png, TurnArrow2X, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/Arrows/TurnArrow2Z.png, TurnArrow2Z, 1, 1, false
+
+	Load data/Melvin/SpacetimePlaza/Arrows/U-TurnArrow1X.png, U-TurnArrow1X, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/Arrows/U-TurnArrow1Z.png, U-TurnArrow1Z, 1, 1, false
+<EndTextures>
+
+<Floors -2 to -1>
+	#Square signs (on columns)
+	Set SignOffset2 = %interfloorheight% + 5
+	if[%floor% = -1] AddBoxSign(NorthEntrance, OHS_Box2, Lumina_NoRight, OHS_Box2, 0.1, true, true, true, -100, 31 + 0.01, 1.8, 1.8, %SignOffset2%, true)
+	if[%floor% = -1] AddBoxSign(NorthExit, OHS_Box2, Lumina_ExitR, OHS_Box2, 0.1, true, true, true, -100, -89 + 0.01, 1.8, 1.8, %SignOffset2% - 1.85, true)
+
+	#----------------------------------------
+
+	#ROAD MARKINGS
+	FloorOrientation = top
+	DrawWalls = false, true, false, false, false, false
+
+	Set Offset = %interfloorheight% + 0.01
+
+		#1. West lanes
+		if[%floor% < -1] AddFloor MDSWest_Arrow1/1, StraightArrow1Z, 0, -80 - (3 * 2), -40 - (3 * 2), -80 + (3 * 2), -40 + (3 * 2), %Offset%, %Offset%, 1, -1, true
+		if[%floor% = -1] AddFloor MDSWest_Arrow1/1, StraightArrow2Z, 0, -80 - (3 * 2), -40 - (3 * 2), -80 + (3 * 2), -40 + (3 * 2), %Offset%, %Offset%, 1, -1, true
+		AddFloor MDSWest_Arrow1/2, StraightArrow1Z, 0, -80 - (3 * 2), 20 - (3 * 2), -80 + (3 * 2), 20 + (3 * 2), %Offset%, %Offset%, 1, -1, true
+
+		AddFloor MDSWest_Arrow2/1, TurnArrow1Z, 0, 83 - (3 * 2), -70 - (3 * 2), 83 + (3 * 2), -70 + (3 * 2), %Offset%, %Offset%, 1, -1, true
+		AddFloor MDSWest_Arrow2/2, StraightArrow1Z, 0, 83 - (3 * 2), -10 - (3 * 2), 83 + (3 * 2), -10 + (3 * 2), %Offset%, %Offset%, 1, -1, true
+		AddFloor MDSWest_Arrow2/3, StraightArrow1Z, 0, 83 - (3 * 2), 50 - (3 * 2), 83 + (3 * 2), 50 + (3 * 2), %Offset%, %Offset%, 1, -1, true
+
+		#2. East lanes
+		AddFloor MDSEast_Arrow1/1, StraightArrow1Z, 0, 160 - (3 * 2), -70 - (3 * 2), 160 + (3 * 2), -70 + (3 * 2), %Offset%, %Offset%, 1, 1, true
+		AddFloor MDSEast_Arrow1/2, StraightArrow1Z, 0, 160 - (3 * 2), -10 - (3 * 2), 160 + (3 * 2), -10 + (3 * 2), %Offset%, %Offset%, 1, 1, true
+		AddFloor MDSEast_Arrow1/3, TurnArrow1Z, 0, 160 - (3 * 2), 50 - (3 * 2), 160 + (3 * 2), 50 + (3 * 2), %Offset%, %Offset%, 1, 1, true
+
+		AddFloor MDSEast_Arrow2/1, StraightArrow1Z, 0, 240 - (3 * 2), -70 - (3 * 2), 240 + (3 * 2), -70 + (3 * 2), %Offset%, %Offset%, 1, 1, true
+		AddFloor MDSEast_Arrow2/2, StraightArrow1Z, 0, 240 - (3 * 2), -10 - (3 * 2), 240 + (3 * 2), -10 + (3 * 2), %Offset%, %Offset%, 1, 1, true
+		AddFloor MDSEast_Arrow2/3, TurnArrow1Z, 0, 240 - (3 * 2), 50 - (3 * 2), 240 + (3 * 2), 50 + (3 * 2), %Offset%, %Offset%, 1, 1, true
+
+		#3. North lane
+		AddFloor MDSNorth_Arrow1, StraightArrow1X, 0, 200 - (3 * 2), 84.5 - (3 * 2), 200 + (3 * 2), 84.5 + (3 * 2), %Offset%, %Offset%, -1, 1, true
+		AddFloor MDSNorth_Arrow2, StraightArrow2X, 0, 120 - (3 * 2), 84.5 - (3 * 2), 120 + (3 * 2), 84.5 + (3 * 2), %Offset%, %Offset%, -1, -1, true
+		AddFloor MDSNorth_Arrow3, StraightArrow1X, 0, 40 - (3 * 2), 84.5 - (3 * 2), 40 + (3 * 2), 84.5 + (3 * 2), %Offset%, %Offset%, -1, 1, true
+		AddFloor MDSNorth_Arrow4, TurnArrow1X, 0, -40 - (3 * 2), 84.5 - (3 * 2), -40 + (3 * 2), 84.5 + (3 * 2), %Offset%, %Offset%, -1, -1, true
 <EndFloors>

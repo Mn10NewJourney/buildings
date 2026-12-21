@@ -50,7 +50,7 @@
 	Load data/cutston.jpg, EscUndersideCover, 0.125, 0.125
 
 	#Landscapes
-	Load data/walkway.jpg, Sidewalk, 0.03125, 0.03125
+	#Load data/walkway.jpg, Sidewalk, 0.03125, 0.03125
 	Load data/misc/greymarble.jpg, EastSquareFloor, 0.05, 0.1
 	Load data/granite_0008b.jpg, EasternFences, 0.111, 0.111
 
@@ -524,8 +524,6 @@ Set Garden_Offset2 = Floor(0).Base + 4
 		#Extra floorings above roads
 		DrawWalls = false, true, false, false, false, false
 		if[%floor% = -2] CreateFlr(ADS_UnderRampFloor1, ParkingFloor, 0.5, 80, -10, 120, 110, 0, true)
-		if[%floor% = -2] CreateFlr(ADS_UnderRampFloor2, ParkingFloor, 0.5, 80, -50, 103, -10, 0, true)
-		if[%floor% = -1] CreateFlr(ADS_AboveRampFloor, ParkingFloor, 0.5, 80, 110, 103, 130, 0, true)
 		CreateFlr(EastCoreFloor, ParkingFloor, 0.5, 80, -90, 120, -50, 0, true)
 		CreateFlr(EastServiceFloor, ParkingSAFloor, 0.5, 90, -80, 120, -60, 0, true)
 		CreateFlr(SouthwestFloor, ParkingFloor, 0.5, -%1%, -%2%, -80, -80, 0, true)
@@ -683,13 +681,9 @@ Set Garden_Offset2 = Floor(0).Base + 4
 		AddFloor Parking_ADT19, ParkingSpaceX, 0, 141 - 18, 10 - (8.5 * 2), 141, 10 + (8.5 * 2), %Offset%, %Offset%, -1, 4, true
 		AddFloor Parking_ADT20, ParkingSpaceX, 0, 141 - 18, -70 - (8.5 * 2), 141, -70 + (8.5 * 2), %Offset%, %Offset%, -1, 4, true
 
-		AddFloor Parking_ADT22, ParkingSpaceX, 0, 59, 130 - (8.5 * 2), 59 + 18, 130 + (8.5 * 2), %Offset%, %Offset%, 1, 4, true
-		if[%floor% = -2] AddFloor Parking_ADT22_Spacer, NoParkingZ, 0, 59 + 18, 110, 83, 110 + 40 - 1, %Offset%, %Offset%, 1, 2, true
 		AddFloor Parking_ADT23A, ParkingSpaceX, 0, 59, 90 - (8.5 * 2), 59 + 18, 90 + (8.5 * 2), %Offset%, %Offset%, 1, 4, true
 		AddFloor Parking_ADT23, ParkingSpaceX, 0, 59, 50 - (8.5 * 2), 59 + 18, 50 + (8.5 * 2), %Offset%, %Offset%, 1, 4, true
 		AddFloor Parking_ADT24, ParkingSpaceX, 0, 59, 10 - (8.5 * 2), 59 + 18, 10 + (8.5 * 2), %Offset%, %Offset%, 1, 4, true
-		AddFloor Parking_ADT25, ParkingSpaceX, 0, 59, -30 - (8.5 * 2), 59 + 18, -30 + (8.5 * 2), %Offset%, %Offset%, 1, 4, true
-		if[%floor% = -1] AddFloor Parking_ADT25_Spacer, NoParkingZ, 0, 59 + 18, -50, 83, -10, %Offset%, %Offset%, 1, 2, true
 		AddFloor Parking_ADT26, ParkingSpaceX, 0, 59, -70 - (8.5 * 2), 59 + 18, -70 + (8.5 * 2), %Offset%, %Offset%, 1, 4, true
 
 		AddFloor Parking_ADT27A, ParkingSpaceX, 0, 21 - 18, 130 - (8.5 * 2), 21, 130 + (8.5 * 2), %Offset%, %Offset%, -1, 4, true
@@ -850,44 +844,47 @@ Set Garden_Offset2 = Floor(0).Base + 4
 	Cut External, 100 - 20, Floor(-2).Base + 5, -10, 100 + 20, Floor(-1).Base + 1.5, 110, false, true
 
 #Parking ramps creation
-	<Floor -2>
-		TexPrefix() #Set texture prefix
-	
-		#Parking ramps
-		FloorOrientation = top
-		DrawWalls = true, true, false, false, false, false
-		TextureOverride ParkingCeiling, Road, Blank, Blank, Blank, Blank
-		AddFloor SouthRamp1_B2-B1, Road, 1, 100 - 20, -10, 100 - 3, 110, %fullheight% + Floor(%floor% + 1).InterfloorHeight, %interfloorheight%, 0, 0, true
-		TextureOverride ParkingCeiling, Road, Blank, Blank, Blank, Blank
-		AddFloor SouthRamp2_B2-B1, Road, 1, 100 + 3, -10, 100 + 20, 110, %interfloorheight%, %fullheight% + Floor(%floor% + 1).InterfloorHeight, 0, 0, true
+<Floor -2>
+	TexPrefix() #Set texture prefix
 
-		#Railings next to ramps
-		Set WallHeight = 1 + 3.5
-		Set WallOffset = %interfloorheight% - 1
-		Set WallOffset2 = %fullheight% + Floor(%floor% + 1).InterfloorHeight - 1
-		DrawWalls = true, true, true, true, true, false
+	#Parking ramps
+	FloorOrientation = top
+	DrawWalls = true, true, false, false, false, false
+	TextureOverride ParkingCeiling, Road, Blank, Blank, Blank, Blank
+	AddFloor SouthRamp_B2-B1, Road, 1, 100 - 20, -10, 100 + 20, 110, %interfloorheight%, %fullheight% + Floor(%floor% + 1).InterfloorHeight, 0, 0, true
 
-		WallOrientation = left
-		AddWall SR1_LeftRail, ParkingWall, 0.5, 100 - 20, -10, 100 - 20, 110, %WallHeight%, %WallHeight%, %WallOffset2%, %WallOffset%, 0, 0, true
-		AddWall SR2_LeftRail, ParkingWall, 0.5, 100 + 3, -10, 100 + 3, 110, %WallHeight%, %WallHeight%, %WallOffset%, %WallOffset2%, 0, 0, true
-		WallOrientation = right
-		AddWall SR1_RightRail, ParkingWall, 0.5, 100 - 3, -10, 100 - 3, 110, %WallHeight%, %WallHeight%, %WallOffset2%, %WallOffset%, 0, 0, true
-		AddWall SR2_RightRail, ParkingWall, 0.5, 100 + 20, -10, 100 + 20, 110, %WallHeight%, %WallHeight%, %WallOffset%, %WallOffset2%, 0, 0, true
-	<EndFloor>
+		DrawWalls = false, true, false, false, false, false
+		AddFloor SouthRamp_Marking, NoParkingZ, 1, 100 - 3, -10, 100 + 3, 110, %interfloorheight% + 0.001, %fullheight% + Floor(%floor% + 1).InterfloorHeight + 0.001, 0, 6, true
+		AddFloor SouthRamp_Marking_EX1, NoParkingZ, 1, 100 - 3, -10 - 6, 100 + 3, -10, %interfloorheight% + 0.001, %interfloorheight% + 0.001, 0, 0.5, true
 
-	<Floor -1>
-		#Railings on the highest floor
-		Set WallHeight = %interfloorheight% + 3.5
-		Set WallOffset = 0
-		DrawWalls = true, true, true, true, true, true
+	#Railings next to ramps
+	Set WallHeight = 1 + 3.5
+	Set WallOffset = %interfloorheight% - 1
+	Set WallOffset2 = %fullheight% + Floor(%floor% + 1).InterfloorHeight - 1
+	DrawWalls = true, true, true, true, true, false
 
-		WallOrientation = right
-		AddWall SR_LeftRail, ParkingWall, 0.5, 100 - 20, -10, 100 - 20, 110, %WallHeight%, %WallHeight%, %WallOffset%, %WallOffset%, 0, 0, true
-		AddWall SR_FrontRail, ParkingWall, 0.5, 100 - 3.5, -10, 100 + 20.5, -10, %WallHeight%, %WallHeight%, %WallOffset%, %WallOffset%, 0, 0, true
-		WallOrientation = left
-		AddWall SR_RightRail, ParkingWall, 0.5, 100 + 20, -10, 100 + 20, 110, %WallHeight%, %WallHeight%, %WallOffset%, %WallOffset%, 0, 0, true
-		AddWall SR_BackRail, ParkingWall, 0.5, 100 - 20.5, 110, 100 + 3.5, 110, %WallHeight%, %WallHeight%, %WallOffset%, %WallOffset%, 0, 0, true
-	<EndFloor>
+	WallOrientation = left
+	AddWall SR_LeftRail, ParkingWall, 0.5, 100 - 20, -10, 100 - 20, 110, %WallHeight%, %WallHeight%, %WallOffset%, %WallOffset2%, 0, 0, true
+	WallOrientation = right
+	AddWall SR_RightRail, ParkingWall, 0.5, 100 + 20, -10, 100 + 20, 110, %WallHeight%, %WallHeight%, %WallOffset%, %WallOffset2%, 0, 0, true
+<EndFloor>
+
+<Floor -1>
+	#Extra Markings
+	DrawWalls = false, true, false, false, false, false
+	AddFloor SouthRamp_Marking_EX2, NoParkingZ, 1, 100 - 3, 110, 100 + 3, 110 + 6, %interfloorheight% + 0.001, %interfloorheight% + 0.001, 0, 0.5, true
+
+	#Railings on the highest floor
+	Set WallHeight = %interfloorheight% + 3.5
+	Set WallOffset = 0
+	DrawWalls = true, true, true, true, true, true
+
+	WallOrientation = right
+	AddWall SR_LeftRail, ParkingWall, 0.5, 100 - 20, -10, 100 - 20, 110, %WallHeight%, %WallHeight%, %WallOffset%, %WallOffset%, 0, 0, true
+	AddWall SR_FrontRail, ParkingWall, 0.5, 100 - 20.5, -10, 100 + 20.5, -10, %WallHeight%, %WallHeight%, %WallOffset%, %WallOffset%, 0, 0, true
+	WallOrientation = left
+	AddWall SR_RightRail, ParkingWall, 0.5, 100 + 20, -10, 100 + 20, 110, %WallHeight%, %WallHeight%, %WallOffset%, %WallOffset%, 0, 0, true
+<EndFloor>
 
 ########################################
 
@@ -956,9 +953,9 @@ Set Garden_Offset2 = Floor(0).Base + 4
 
 	#Signs
 	Load data/Melvin/SpacetimePlaza/Parking_East1/SouthEntrance.png, SouthEntrance, 1, 1, false
-	Load data/Melvin/SpacetimePlaza/Parking_East1/UpToB1.png, UpToB1, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/Parking_East1/UpToB1A.png, UpToB1, 1, 1, false
 	Load data/Melvin/SpacetimePlaza/Parking_East1/UpToB1_Alt.png, UpToB1_Alt, 1, 1, false
-	Load data/Melvin/SpacetimePlaza/Parking_East1/DownToB2.png, DownToB2, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/Parking_East1/DownToB2A.png, DownToB2, 1, 1, false
 	Load data/Melvin/SpacetimePlaza/Parking_East1/NoEntry.png, NoEntry, 1, 1, false
 	Load data/Melvin/SpacetimePlaza/Parking_East1/Parking.png, Parking, 1, 1, false
 	Load data/Melvin/SpacetimePlaza/Parking_East1/ParkingExit.png, ParkingExit, 1, 1, false
@@ -980,17 +977,15 @@ Set Garden_Offset2 = Floor(0).Base + 4
 
 	#South entrance
 	if[%floor% = -1] AddBoxSign(ADS_SouthEntrance1, SouthEntrance, NoEntry, OverheadSign_Black, 0.1, true, true, true, 160, -90, 16, 2, %SignOffset%, true)
-	if[%floor% = -2] AddBoxSign(ADS_SouthEntrance2A, UpToB1_Alt, NoEntry_Short2, OverheadSign_Black, 0.1, false, true, true, 140, -110 + 8 - 5, 10, 2, %SignOffset%, true)
+	#if[%floor% = -2] AddBoxSign(ADS_SouthEntrance2A, UpToB1_Alt, NoEntry_Short2, OverheadSign_Black, 0.1, false, true, true, 140, -110 + 8 - 5, 10, 2, %SignOffset%, true)
 	if[%floor% = -1] AddBoxSign(ADS_SouthEntrance2A, NoRight, NoEntry_Short, OverheadSign_Black, 0.1, false, true, true, 140, -110 - 8 + 2.5, 5, 2, %SignOffset%, true)
 	if[%floor% = -1] AddBoxSign(ADS_SouthEntrance2B, ParkingExit, NoEntry, OverheadSign_Black, 0.1, false, true, true, 200, -110, 16, 2, %SignOffset%, true)
 
 	AddBoxSign(ADS_SouthEntrance3, Parking_NoLeft, NoEntry, OverheadSign_Black, 0.1, false, true, true, 20, -110, 16, 2, %SignOffset%, true)
 
 	#Parking ramps access
-	if[%floor% = -1] Set RampSignTex = DownToB2
-	if[%floor% = -2] Set RampSignTex = UpToB1
-	AddBoxSign(ADS_RampEntrance, %RampSignTex%, NoEntry, OverheadSign_Black, 0.1, true, true, true, 160, -50, 16, 2, %SignOffset%, true)
-	AddBoxSign(ADS_RampExit, NoRight, NoEntry_Short, OverheadSign_Black, 0.1, false, true, true, 140, 130 - 8 + 2.5, 5, 2, %SignOffset%, true)
+	if[%floor% = -1] AddBoxSign(ADS_DownRamp, DownToB2, NoEntry, OverheadSign_Black, 0.1, true, true, true, 160, 110, 16, 2, %SignOffset%, true)
+	if[%floor% = -2] AddBoxSign(ADS_UpRamp, NoEntry, UpToB1, OverheadSign_Black, 0.1, true, true, true, 40, -10, 16, 2, %SignOffset%, true)
 
 	#Driving lanes
 	AddBoxSign(ADS_DrivingLane1/1, Parking%ExtraSuffix%, NoEntry, OverheadSign_Black, 0.1, true, true, true, 240, 30, 16, 2, %SignOffset%, true)
@@ -999,7 +994,7 @@ Set Garden_Offset2 = Floor(0).Base + 4
 	AddBoxSign(ADS_DrivingLane4/1, NoEntry, Parking, OverheadSign_Black, 0.1, true, true, true, -40, 30, 16, 2, %SignOffset%, true)
 
 	AddBoxSign(ADS_DrivingLane1/2, Parking%ExtraSuffix%, NoEntry, OverheadSign_Black, 0.1, true, true, true, 240, 110, 16, 2, %SignOffset%, true)
-	AddBoxSign(ADS_DrivingLane2/2, Parking_NoLeft, NoEntry, OverheadSign_Black, 0.1, true, true, true, 160, 110, 16, 2, %SignOffset%, true)
+	#AddBoxSign(ADS_DrivingLane2/2, Parking_NoLeft, NoEntry, OverheadSign_Black, 0.1, true, true, true, 160, 110, 16, 2, %SignOffset%, true)
 	AddBoxSign(ADS_DrivingLane3/2, NoEntry, Parking, OverheadSign_Black, 0.1, true, true, true, 40, 110, 16, 2, %SignOffset%, true)
 	AddBoxSign(ADS_DrivingLane4/2, NoEntry, Parking, OverheadSign_Black, 0.1, true, true, true, -40, 110, 16, 2, %SignOffset%, true)
 <EndFloors>
@@ -2419,9 +2414,12 @@ Set Garden_Offset2 = Floor(7).Base + 4
 	if[%floor% < 7 & %floor% ! 0 & %floor% ! 2] AddWall ServLbyFront, %5%Wall, 0.5, 90, -80, 108, -80, %WallHeight%, %WallHeight%, %WallOffset%, %WallOffset%, 0, 0, true
 	TextureOverride %5%Wall, %SP%Wall, Blank, Blank, Blank, Blank
 	if[%floor% = 0 | %floor% = 2] AddWall ServLbyFront, %5%Wall, 0.5, 90, -90, %1%, -90, %WallHeight%, %WallHeight%, %WallOffset%, %WallOffset%, 0, 0, true
-	if[%floor% = 0 | %floor% = 2] AddWall ServLbyFrontEX, %5SP%Wall, 0.75, 99 - 0.25, -89.5, 101 + 0.25, -89.5, %WallHeight%, %WallHeight%, %WallOffset%, %WallOffset%, 0, 0, true #Covering a column with different texture
+
+	DrawWalls = false, true, true, true, false, false
+	if[%floor% = 0 | %floor% = 2] AddWall ServLbyFrontEX, %SP%Wall, 0.75, 99 - 0.25, -89.5, 101 + 0.25, -89.5, %WallHeight%, %WallHeight%, %WallOffset%, %WallOffset%, 0, 0, true #Covering a column with different texture
 
 	WallOrientation = right
+	DrawWalls = true, true, false, false, false, false
 	TextureOverride %SP%Wall, %5%Wall, Blank, Blank, Blank, Blank
 	AddWall ServLbyBack, %5%Wall, 0.5, 90, -60, 108, -60, %WallHeight%, %WallHeight%, %WallOffset%, %WallOffset%, 0, 0, true
 
@@ -5452,8 +5450,8 @@ AddStdShaft(6, 1, 114, -70, 5.67, 9.67, -3, 20, ShaftIntWall, 0.5, 0.33, 0, 2 + 
 
 <Elevator 10>
 	#Door sounds (Reminiscing the memories of SVN buildings)
-	if[%elevator% = 10] OpenSound 1 = elevatoropen.wav
-	if[%elevator% = 10] CloseSound 1 = elevatorclose.wav
+	OpenSound 1 = elevatoropen.wav
+	CloseSound 1 = elevatorclose.wav
 
 	#Elevator movement sounds
 	CarStartSound = EG881Sounds/elevstart10.wav #EG881
@@ -5495,16 +5493,16 @@ OP_EscTruss(SilverBalustrade, ParkingLobbyWall3, 0.5, 3, 0, 0, 0, 0)
 	########################################
 
 	#Escalators between B2-B1
-		<Floor -2>
-			OP_Escalator(ADS_ParkingEsc_%floorid%F_1, up, %floor% + 1, 1.2, EG881Sounds2/Escalators/otisescalator1.wav, Escalator3Z_Unmarked, Escalator3ZB, front, -108, 30, 3, 2/3, 1, 18, 0, 0, 0, 0) #EG881
-			OP_Escalator(ADS_ParkingEsc_%floorid%F_2, down, %floor% + 1, 1.2, EG881Sounds2/Escalators/otisescalator1.wav, Escalator3Z_Unmarked, Escalator3ZB, front, -104, 30, 3, 2/3, 1, 18, 0, 0, 0, 0) #EG881
-		<EndFloor>
+	<Floor -2>
+		OP_Escalator(ADS_ParkingEsc_%floorid%F_1, up, %floor% + 1, 1.2, EG881Sounds2/Escalators/otisescalator1.wav, Escalator3Z_Unmarked, Escalator3ZB, front, -108, 30, 3, 2/3, 1, 18, 0, 0, 0, 0) #EG881
+		OP_Escalator(ADS_ParkingEsc_%floorid%F_2, down, %floor% + 1, 1.2, EG881Sounds2/Escalators/otisescalator1.wav, Escalator3Z_Unmarked, Escalator3ZB, front, -104, 30, 3, 2/3, 1, 18, 0, 0, 0, 0) #EG881
+	<EndFloor>
 
 	#Escalators between B1-1
-		<Floor -1>
-			OP_Escalator(ADS_ParkingEsc_%floorid%F_1, down, %floor% + 1, 1.2, EG881Sounds2/Escalators/otisescalator1.wav, Escalator3Z_Unmarked, Escalator3Z, back, -116, 30 - 20, 3, 2/3, 1, 18, 0, 0, 0, 0) #EG881
-			OP_Escalator(ADS_ParkingEsc_%floorid%F_2, up, %floor% + 1, 1.2, EG881Sounds2/Escalators/otisescalator1.wav, Escalator3Z_Unmarked, Escalator3Z, back, -112, 30 - 20, 3, 2/3, 1, 18, 0, 0, 0, 0) #EG881
-		<EndFloor>
+	<Floor -1>
+		OP_Escalator(ADS_ParkingEsc_%floorid%F_1, down, %floor% + 1, 1.2, EG881Sounds2/Escalators/otisescalator1.wav, Escalator3Z_Unmarked, Escalator3Z, back, -116, 30 - 20, 3, 2/3, 1, 18, 0, 0, 0, 0) #EG881
+		OP_Escalator(ADS_ParkingEsc_%floorid%F_2, up, %floor% + 1, 1.2, EG881Sounds2/Escalators/otisescalator1.wav, Escalator3Z_Unmarked, Escalator3Z, back, -112, 30 - 20, 3, 2/3, 1, 18, 0, 0, 0, 0) #EG881
+	<EndFloor>
 		
 	########################################
 
@@ -5728,4 +5726,80 @@ ShowFullStairs 2 = always
 	if[%floor% ! 0] AddBoxSign(Stair%25%_SignMain, StainlessSteel, %SignTex%, StainlessSteel, 0.1, true, true, true, %21% + %23% - 2, %22% + %24% + 0.55, 1.8, 0.9, %interfloorheight% + 7.2, true)
 	if[%floor% > 6 & %floor% < 18] AddBoxSign(Stair%25%_SignTower, ExitSignRight, ExitSignLeft, StainlessSteel, 0.1, false, true, true, %21% + %23% - 2, -45, 1.8, 0.9, %height% - 0.9, false)
 	if[%floor% = 0] AddBoxSign(Stair%25%_SignStreet, ExitSign, StainlessSteel, StainlessSteel, 0.1, true, true, true, %21% + %23% - 2, %22% + %24% - 0.05, 1.8, 0.9, %interfloorheight% + 7.2, true)
+<EndFloors>
+
+################################################################################
+
+#PARKING SIGNS + ROAD SURFACE MARKINGS
+
+#Load new textures
+<Textures>
+	#Sign background
+	Load data/panel-back3.jpg, OHS_Box, 1, 1, false
+	Load data/gray2.jpg, OHS_Box2, 1, 1, true
+
+	#Square-shaped signs
+	#Load data/Melvin/SpacetimePlaza/LuminaParking/ExitL.png, Lumina_ExitL, 1, 1, false
+	#Load data/Melvin/SpacetimePlaza/LuminaParking/ExitR.png, Lumina_ExitR, 1, 1, false
+	#Load data/Melvin/SpacetimePlaza/LuminaParking/NoLeft.png, Lumina_NoLeft, 1, 1, false
+	#Load data/Melvin/SpacetimePlaza/LuminaParking/NoRight.png, Lumina_NoRight, 1, 1, false
+	#Load data/Melvin/SpacetimePlaza/LuminaParking/ParkingLeft.png, Lumina_ParkingLeft, 1, 1, false
+	#Load data/Melvin/SpacetimePlaza/LuminaParking/ParkingRight.png, Lumina_ParkingRight, 1, 1, false
+
+	#----------------------------------------
+
+	#Road Markings (Flipped in floor creation code)
+	Load data/Melvin/SpacetimePlaza/Arrows/StraightArrow1X.png, StraightArrow1X, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/Arrows/StraightArrow1Z.png, StraightArrow1Z, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/Arrows/StraightArrow2X.png, StraightArrow2X, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/Arrows/StraightArrow2Z.png, StraightArrow2Z, 1, 1, false
+	#Load data/Melvin/SpacetimePlaza/Arrows/StraightArrow3X.png, StraightArrow3X, 1, 1, false
+	#Load data/Melvin/SpacetimePlaza/Arrows/StraightArrow3Z.png, StraightArrow3Z, 1, 1, false
+
+	Load data/Melvin/SpacetimePlaza/Arrows/TurnArrow1X.png, TurnArrow1X, 1, 1, false
+	Load data/Melvin/SpacetimePlaza/Arrows/TurnArrow1Z.png, TurnArrow1Z, 1, 1, false
+	#Load data/Melvin/SpacetimePlaza/Arrows/TurnArrow2X.png, TurnArrow2X, 1, 1, false
+	#Load data/Melvin/SpacetimePlaza/Arrows/TurnArrow2Z.png, TurnArrow2Z, 1, 1, false
+
+	#Load data/Melvin/SpacetimePlaza/Arrows/U-TurnArrow1X.png, U-TurnArrow1X, 1, 1, false
+	#Load data/Melvin/SpacetimePlaza/Arrows/U-TurnArrow1Z.png, U-TurnArrow1Z, 1, 1, false
+<EndTextures>
+
+<Floors -2 to -1>
+	#Square signs (on columns)
+	#Set SignOffset2 = %interfloorheight% + 5
+	#if[%floor% = -1] AddBoxSign(NorthEntrance, NoRight, Lumina_NoRight, NoRight, 0.1, true, true, true, -100, 31 + 0.01, 1.8, 1.8, %SignOffset2%, true)
+	#if[%floor% = -1] AddBoxSign(NorthExit, NoRight, Lumina_ExitR, NoRight, 0.1, true, true, true, -100, -49 + 0.01, 1.8, 1.8, %SignOffset2% - 1.2, true)
+
+	#----------------------------------------
+
+	#ROAD MARKINGS
+	FloorOrientation = top
+	DrawWalls = false, true, false, false, false, false
+
+	Set Offset = %interfloorheight% + 0.01
+
+		#1. East lanes
+		AddFloor ADSEast_Arrow1/1, StraightArrow1Z, 0, 240 - (3 * 2), 90 - (3 * 2), 240 + (3 * 2), 90 + (3 * 2), %Offset%, %Offset%, 1, 1, true
+		AddFloor ADSEast_Arrow1/2, StraightArrow1Z, 0, 240 - (3 * 2), 10 - (3 * 2), 240 + (3 * 2), 10 + (3 * 2), %Offset%, %Offset%, 1, 1, true
+		AddFloor ADSEast_Arrow1/3, StraightArrow1Z, 0, 240 - (3 * 2), -70 - (3 * 2), 240 + (3 * 2), -70 + (3 * 2), %Offset%, %Offset%, 1, 1, true
+
+		AddFloor ADSEast_Arrow2/1, StraightArrow2Z, 0, 160 - (3 * 2), 90 - (3 * 2), 160 + (3 * 2), 90 + (3 * 2), %Offset%, %Offset%, 1, 1, true
+		AddFloor ADSEast_Arrow2/2, StraightArrow1Z, 0, 160 - (3 * 2), 10 - (3 * 2), 160 + (3 * 2), 10 + (3 * 2), %Offset%, %Offset%, 1, 1, true
+		AddFloor ADSEast_Arrow2/3, StraightArrow2Z, 0, 160 - (3 * 2), -70 - (3 * 2), 160 + (3 * 2), -70 + (3 * 2), %Offset%, %Offset%, 1, 1, true
+
+		#2. West lanes
+		AddFloor ADSWest_Arrow1/1, StraightArrow1Z, 0, 40 - (3 * 2), 90 - (3 * 2), 40 + (3 * 2), 90 + (3 * 2), %Offset%, %Offset%, 1, -1, true
+		AddFloor ADSWest_Arrow1/2, StraightArrow2Z, 0, 40 - (3 * 2), 10 - (3 * 2), 40 + (3 * 2), 10 + (3 * 2), %Offset%, %Offset%, -1, -1, true
+		AddFloor ADSWest_Arrow1/3, TurnArrow1Z, 0, 40 - (3 * 2), -70 - (3 * 2), 40 + (3 * 2), -70 + (3 * 2), %Offset%, %Offset%, -1, -1, true
+
+		AddFloor ADSWest_Arrow2/1, StraightArrow1Z, 0, -40 - (3 * 2), 90 - (3 * 2), -40 + (3 * 2), 90 + (3 * 2), %Offset%, %Offset%, 1, -1, true
+		AddFloor ADSWest_Arrow2/2, StraightArrow1Z, 0, -40 - (3 * 2), 10 - (3 * 2), -40 + (3 * 2), 10 + (3 * 2), %Offset%, %Offset%, 1, -1, true
+		AddFloor ADSWest_Arrow2/3, TurnArrow1Z, 0, -40 - (3 * 2), -70 - (3 * 2), -40 + (3 * 2), -70 + (3 * 2), %Offset%, %Offset%, -1, -1, true
+
+		#3. South lane
+		AddFloor ADSSouth_Arrow1, StraightArrow1X, 0, 0 - (3 * 2), -110 - (3 * 2), 0 + (3 * 2), -110 + (3 * 2), %Offset%, %Offset%, 1, 1, true
+		AddFloor ADSSouth_Arrow2, StraightArrow1X, 0, 70 - (3 * 2), -110 - (3 * 2), 70 + (3 * 2), -110 + (3 * 2), %Offset%, %Offset%, 1, 1, true
+		AddFloor ADSSouth_Arrow3, StraightArrow2X, 0, 130 - (3 * 2), -110 - (3 * 2), 130 + (3 * 2), -110 + (3 * 2), %Offset%, %Offset%, 1, 1, true
+		AddFloor ADSSouth_Arrow4, TurnArrow1X, 0, 200 - (3 * 2), -110 - (3 * 2), 200 + (3 * 2), -110 + (3 * 2), %Offset%, %Offset%, 1, 1, true
 <EndFloors>
